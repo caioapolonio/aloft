@@ -77,6 +77,7 @@ need to relaunch the app.)
   drop the granted permissions and ask again. For smoother iteration, sign with a stable
   self-signed identity.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
+- Planned work and the improvement backlog live in [ROADMAP.md](ROADMAP.md).
 
 ## Credits
 
