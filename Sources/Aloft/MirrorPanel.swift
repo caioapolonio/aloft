@@ -186,7 +186,7 @@ private final class ControlStrip: NSView {
         clickThroughButton.setButtonType(.pushOnPushOff)
         addSubview(clickThroughButton)
 
-        configure(closeButton, symbol: "xmark", tooltip: "Desfixar", action: #selector(closeTapped))
+        configure(closeButton, symbol: "xmark", tooltip: "Unpin", action: #selector(closeTapped))
         addSubview(closeButton)
     }
     required init?(coder: NSCoder) { fatalError() }
