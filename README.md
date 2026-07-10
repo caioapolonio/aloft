@@ -12,8 +12,9 @@ apps. Unpin with <kbd>⌥U</kbd> or from the menu.
 
 ## Demo
 
-<!-- TODO: add a short screen recording / screenshot here (docs/demo.gif) -->
-_Coming soon._
+![Aloft](docs/demo.png)
+
+> Placeholder — a real screen recording of pinning a window is on the way.
 
 ## How it actually works (and why it's a mirror)
 
