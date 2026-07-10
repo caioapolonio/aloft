@@ -31,13 +31,13 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        add(to: menu, title: "Fixar janela da frente  ⌥P", action: #selector(pinFrontmost))
-        let unpin = add(to: menu, title: "Desfixar última  ⌥U", action: #selector(unpinLast))
+        add(to: menu, title: "Pin Frontmost Window  ⌥P", action: #selector(pinFrontmost))
+        let unpin = add(to: menu, title: "Unpin Last  ⌥U", action: #selector(unpinLast))
         unpin.isEnabled = manager.hasPins
 
         if manager.hasPins {
             menu.addItem(.separator())
-            let header = NSMenuItem(title: "Janelas fixadas", action: nil, keyEquivalent: "")
+            let header = NSMenuItem(title: "Pinned Windows", action: nil, keyEquivalent: "")
             header.isEnabled = false
             menu.addItem(header)
             for pin in manager.pins {
@@ -48,22 +48,22 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         if !Permissions.hasScreenRecording || !Permissions.hasAccessibility {
             menu.addItem(.separator())
             if !Permissions.hasScreenRecording {
-                add(to: menu, title: "⚠︎ Conceder Gravação de Tela…", action: #selector(grantScreen))
+                add(to: menu, title: "⚠︎ Grant Screen Recording…", action: #selector(grantScreen))
             }
             if !Permissions.hasAccessibility {
-                add(to: menu, title: "⚠︎ Conceder Acessibilidade…", action: #selector(grantAccessibility))
+                add(to: menu, title: "⚠︎ Grant Accessibility…", action: #selector(grantAccessibility))
             }
         }
 
         menu.addItem(.separator())
-        add(to: menu, title: "Sair de Aloft", action: #selector(quit)).keyEquivalent = "q"
+        add(to: menu, title: "Quit Aloft", action: #selector(quit)).keyEquivalent = "q"
     }
 
     private func pinItem(for pin: PinnedWindow) -> NSMenuItem {
         let item = NSMenuItem(title: pin.appName, action: nil, keyEquivalent: "")
         let submenu = NSMenu()
 
-        let opacityHeader = NSMenuItem(title: "Opacidade", action: nil, keyEquivalent: "")
+        let opacityHeader = NSMenuItem(title: "Opacity", action: nil, keyEquivalent: "")
         opacityHeader.isEnabled = false
         submenu.addItem(opacityHeader)
         for percent in [100, 75, 50, 25] {
@@ -83,7 +83,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         submenu.addItem(clickThrough)
 
         submenu.addItem(.separator())
-        let unpin = NSMenuItem(title: "Desfixar", action: #selector(unpin(_:)), keyEquivalent: "")
+        let unpin = NSMenuItem(title: "Unpin", action: #selector(unpin(_:)), keyEquivalent: "")
         unpin.target = self
         unpin.representedObject = pin
         submenu.addItem(unpin)
