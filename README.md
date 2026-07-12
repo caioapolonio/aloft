@@ -69,6 +69,17 @@ need to relaunch the app.)
 - Each pin runs its own ~60 fps capture, so GPU/CPU use scales with the number of pins.
 - <kbd>⌥P</kbd>/<kbd>⌥U</kbd> are fixed for now (configurable shortcuts are planned).
 
+## Privacy & Security
+
+Aloft is **local-only**: it makes no network requests and collects no telemetry — captured
+pixels never leave your Mac. It requests only **Screen Recording** and **Accessibility**, links
+only Apple system frameworks (no third-party runtime dependencies), and uses a single private
+API (`_AXUIElementGetWindow`) to *read* window identity — it never modifies other apps. Because
+the Accessibility APIs are incompatible with the App Sandbox, Aloft runs unsandboxed and ships
+outside the Mac App Store.
+
+Found a security issue? Please report it privately — see [SECURITY.md](SECURITY.md).
+
 ## Development
 
 - Pure AppKit + ScreenCaptureKit + Accessibility. No third-party dependencies.
