@@ -16,6 +16,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/Aloft" "$APP/Contents/MacOS/Aloft"
 cp "$ROOT/bundle/Info.plist" "$APP/Contents/Info.plist"
+cp "$ROOT/bundle/Aloft.icns" "$APP/Contents/Resources/Aloft.icns"
 
 echo "==> code-signing (ad-hoc)"
 codesign --force --sign - \
