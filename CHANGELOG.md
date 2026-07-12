@@ -7,7 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-07-10
+### Added
+- A code-generated **app icon** and a **demo placeholder** image in the README
+  (`scripts/make-icon.swift`, `scripts/make-demo.swift`).
+- **`SECURITY.md`** with a private vulnerability-reporting policy and the security posture.
+- **Dependabot** for GitHub Actions.
+
+### Changed
+- All **UI strings are now in English** (were pt-BR).
+- **Hardened CI**: least-privilege `permissions: contents: read` and `actions/checkout@v5`.
+- **Minimal entitlements**: dropped the unneeded `disable-library-validation`.
+
+## 0.1.0 — 2026-07-10 (initial, not yet tagged)
 
 ### Added
 - Initial release: a menu-bar app that keeps any macOS window always on top by
@@ -19,5 +30,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Per-pin opacity and click-through, via a hover control strip and the menu.
 - Automatic unpin when the source window closes or its app quits.
 
-[Unreleased]: https://github.com/caioapolonio/aloft/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/caioapolonio/aloft/releases/tag/v0.1.0
+[Unreleased]: https://github.com/caioapolonio/aloft/commits/main
