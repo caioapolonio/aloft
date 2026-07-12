@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Keep GitHub Actions pinned versions up to date (and, over time, moved to SHAs).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+  # Swift Package Manager is not yet supported by Dependabot; once Aloft gains a
+  # dependency (e.g. KeyboardShortcuts in P3), track it manually or via a supported tool.
